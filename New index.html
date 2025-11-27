@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coaching Business ROI Calculator | See What Manual Operations Cost You</title>
+    <meta name="description" content="Calculate exactly how much time and money your coaching business loses to manual operations. Free tool for coaches.">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RRY7QH4VMP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RRY7QH4VMP');
+        
+        // Custom event tracking
+        function trackEvent(eventName, eventParams) {
+            gtag('event', eventName, eventParams);
+            console.log('Event tracked:', eventName, eventParams);
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .step {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+        
+        input[type="number"],
+        input[type="email"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .helper-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9ff;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .result-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .result-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .result-description {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .cta-box {
+            background: #f8f9ff;
+            border: 3px solid #667eea;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .cta-box h3 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .cta-box p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .cta-btn {
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 18px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .cta-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s;
+            border-radius: 10px;
+        }
+        
+        .step-indicator {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .result-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Coaching Business ROI Calculator</h1>
+            <p>Discover exactly how much time and money manual operations are costing your business</p>
+        </div>
+        
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="step-indicator" id="stepIndicator">Step 1 of 5</div>
+            
+            <!-- Step 1: Basic Info -->
+            <div class="step active" id="step1">
+                <h2 style="margin-bottom: 25px;">Let's start with the basics</h2>
+                
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="e.g., Sarah Johnson" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email (optional - to receive your results)</label>
+                    <input type="email" id="email" placeholder="sarah@example.com">
+                    <div class="helper-text">We'll send you a detailed breakdown + automation tips</div>
+                </div>
+                
+                <button class="btn" onclick="nextStep(2)">Continue →</button>
+            </div>
+            
+            <!-- Step 2: Time Investment -->
+            <div class="step" id="step2">
+                <h2 style="margin-bottom: 25px;">How much time do you spend on operations?</h2>
+                
+                <div class="form-group">
+                    <label for="adminHours">Hours per week on administrative tasks</label>
+                    <input type="number" id="adminHours" placeholder="e.g., 15" min="0" required>
+                    <div class="helper-text">Include: client onboarding, scheduling, follow-ups, emails, data entry, invoicing</div>
+                </div>
+                
+                <button class="btn" onclick="nextStep(3)">Continue →</button>
+                <button class="btn btn-secondary" onclick="prevStep(1)">← Back</button>
+            </div>
+            
+            <!-- Step 3: Financial Details -->
+            <div class="step" id="step3">
+                <h2 style="margin-bottom: 25px;">Your coaching business financials</h2>
+                
+                <div class="form-group">
+                    <label for="hourlyRate">Your hourly coaching rate ($)</label>
+                    <input type="number" id="hourlyRate" placeholder="e.g., 150" min="0" required>
+                    <div class="helper-text">What you charge per hour for coaching sessions</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentClients">Current number of active clients</label>
+                    <input type="number" id="currentClients" placeholder="e.g., 8" min="0" required>
+                </div>
+                
+                <button class="btn" onclick="nextStep(4)">Continue →</button>
+                <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+            </div>
+            
+            <!-- Step 4: Growth Potential -->
+            <div class="step" id="step4">
+                <h2 style="margin-bottom: 25px;">Your growth potential</h2>
+                
+                <div class="form-group">
+                    <label for="clientPackagePrice">Average client package price ($)</label>
+                    <input type="number" id="clientPackagePrice" placeholder="e.g., 2000" min="0" required>
+                    <div class="helper-text">What a typical client pays you per month or per package</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="potentialClients">How many MORE clients could you serve if you had the time?</label>
+                    <input type="number" id="potentialClients" placeholder="e.g., 5" min="0" required>
+                    <div class="helper-text">If operations took 80% less time, how many more clients could you take on?</div>
+                </div>
+                
+                <button class="btn" onclick="calculateResults()">See My Results 🚀</button>
+                <button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+            </div>
+            
+            <!-- Step 5: Results -->
+            <div class="step" id="step5">
+                <h2 style="margin-bottom: 25px; text-align: center;">Your Results Are In 📊</h2>
+                
+                <div class="results">
+                    <div class="result-item">
+                        <div class="result-label">Time Lost to Manual Operations</div>
+                        <div class="result-value" id="hoursLost">0</div>
+                        <div class="result-description">hours per week you could reclaim</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Monthly Cost of Manual Work</div>
+                        <div class="result-value" id="monthlyCost">$0</div>
+                        <div class="result-description">opportunity cost of doing things manually</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Annual Lost Revenue</div>
+                        <div class="result-value" id="annualCost">$0</div>
+                        <div class="result-description">what staying manual costs you per year</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Revenue Growth Potential</div>
+                        <div class="result-value" id="growthPotential">$0</div>
+                        <div class="result-description">additional monthly revenue with automation</div>
+                    </div>
+                </div>
+                
+                <div class="cta-box">
+                    <h3>Ready to Fix This?</h3>
+                    <p><strong>These numbers don't have to be your reality.</strong></p>
+                    <p>Book a free 30-minute automation audit and I'll show you exactly how to reclaim this time and money using proven Zapier workflows.</p>
+                    <a href="https://calendly.com/nobleotogia20/30min" class="cta-btn" onclick="trackEvent('calendly_click', {source: 'calculator_results'})">
+                        Book Your Free Audit Call →
+                    </a>
+                    <p style="margin-top: 15px; font-size: 14px; color: #999;">
+                        No pressure. No obligation. Just real solutions.
+                    </p>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="resetCalculator()" style="margin-top: 20px;">
+                    ← Start Over
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        
+        // Track page load
+        trackEvent('calculator_loaded', {});
+        
+        function updateProgress() {
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('stepIndicator').textContent = `Step ${currentStep} of ${totalSteps}`;
+        }
+        
+        function nextStep(step) {
+            // Validate current step
+            const currentStepEl = document.getElementById(`step${currentStep}`);
+            const inputs = currentStepEl.querySelectorAll('input[required]');
+            let valid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value || input.value <= 0) {
+                    valid = false;
+                    input.style.borderColor = '#f5576c';
+                } else {
+                    input.style.borderColor = '#e0e0e0';
+                }
+            });
+            
+            if (!valid && step !== 1) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Track step completion
+            trackEvent(`step${currentStep}_completed`, {});
+            
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            
+            // Show next step
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+        
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+        
+        function calculateResults() {
+            // Get input values
+            const adminHours = parseFloat(document.getElementById('adminHours').value) || 0;
+            const hourlyRate = parseFloat(document.getElementById('hourlyRate').value) || 0;
+            const potentialClients = parseFloat(document.getElementById('potentialClients').value) || 0;
+            const clientPackagePrice = parseFloat(document.getElementById('clientPackagePrice').value) || 0;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            if (adminHours === 0 || hourlyRate === 0) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Calculations
+            const weeklyCost = adminHours * hourlyRate;
+            const monthlyCost = weeklyCost * 4.33;
+            const annualCost = monthlyCost * 12;
+            const monthlyGrowthPotential = potentialClients * clientPackagePrice;
+            
+            // Display results
+            document.getElementById('hoursLost').textContent = adminHours + ' hours';
+            document.getElementById('monthlyCost').textContent = '$' + monthlyCost.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('annualCost').textContent = '$' + annualCost.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('growthPotential').textContent = '$' + monthlyGrowthPotential.toLocaleString(undefined, {maximumFractionDigits: 0});
+            
+            // Track calculation with actual values
+            trackEvent('calculation_completed', {
+                admin_hours: adminHours,
+                hourly_rate: hourlyRate,
+                monthly_cost: monthlyCost,
+                annual_cost: annualCost,
+                growth_potential: monthlyGrowthPotential,
+                has_email: email ? 'yes' : 'no'
+            });
+            
+            // Show results
+            nextStep(5);
+        }
+        
+        function resetCalculator() {
+            trackEvent('calculator_reset', {});
+            document.querySelectorAll('input').forEach(input => input.value = '');
+            currentStep = 1;
+            document.getElementById('step5').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+        
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
